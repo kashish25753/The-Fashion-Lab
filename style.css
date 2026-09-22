@@ -1,0 +1,107 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #fff7fa;
+    color: #2b1b22;
+}
+
+
+/* NAVBAR */
+
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 25px 7%;
+    background-color: white;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #b84f7c;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 35px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #2b1b22;
+    font-size: 15px;
+}
+
+.nav-links a:hover {
+    color: #b84f7c;
+}
+
+.login-btn {
+    padding: 10px 22px;
+    border: none;
+    border-radius: 25px;
+    background-color: #b84f7c;
+    color: white;
+    cursor: pointer;
+}
+
+
+/* HERO SECTION */
+
+.hero {
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    padding: 70px 7%;
+
+    background-image: url("images/fashion-bg.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.hero-text {
+    max-width: 650px;
+}
+
+.small-heading {
+    color: #b84f7c;
+    letter-spacing: 3px;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: 75px;
+    line-height: 1.05;
+    margin-bottom: 25px;
+}
+
+.hero-description {
+    font-size: 18px;
+    line-height: 1.6;
+    max-width: 500px;
+    margin-bottom: 35px;
+}
+
+.explore-btn {
+    padding: 15px 30px;
+    border: none;
+    border-radius: 30px;
+    background-color: #b84f7c;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.explore-btn:hover {
+    background-color: #963d63;
+}
