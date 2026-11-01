@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -5,67 +6,379 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>The Fashion Lab</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Great+Vibes&display=swap" rel="stylesheet">
 
+    <title>The Fashion Lab</title>
+    <link rel="icon" type="image/png" href="images/logo.png">
     <link rel="stylesheet" href="style.css">
+
+    <style>
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-top: 35px;
+        }
+
+        .category-card {
+            background: #fff;
+            border: 1px solid #efd9e2;
+            padding: 30px 15px;
+            text-align: center;
+            text-decoration: none;
+            color: #2b1b22;
+            transition: 0.3s;
+            border-radius: 5px;
+        }
+
+        .category-card:hover {
+            transform: translateY(-6px);
+            background: #f9eaf0;
+            border-color: #b84f7c;
+        }
+
+        .category-card .category-icon {
+            font-size: 32px;
+            color: #b84f7c;
+            margin-bottom: 12px;
+        }
+
+        .category-card h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 25px;
+            margin-bottom: 8px;
+        }
+
+        .category-card p {
+            font-size: 13px;
+            color: #765b66;
+        }
+
+        .category-card span {
+            display: inline-block;
+            margin-top: 14px;
+            color: #963d63;
+            font-size: 12px;
+            text-decoration: underline;
+        }
+
+        .hero .explore-btn {
+            cursor: pointer;
+        }
+
+        .home-shop-btn {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 13px 30px;
+            background: #963d63;
+            color: white;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .home-shop-btn:hover {
+            background: #742c4c;
+        }
+
+        @media(max-width: 900px) {
+            .category-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 480px) {
+            .category-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+            }
+
+            .category-card {
+                padding: 22px 8px;
+            }
+
+            .category-card h3 {
+                font-size: 21px;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-    <!-- Navigation Bar -->
+    <!-- NAVIGATION -->
     <header>
         <nav class="navbar">
 
-            <div class="logo">
-                The Fashion Lab
-            </div>
+            <a href="index.html" class="logo">
+                <img src="images/logo.png" alt="The Fashion Lab Logo" class="brand-logo-img">
+                <div class="logo-name">
+                    <span>The Fashion</span>
+                    <em>Lab</em>
+                </div>
+            </a>
+
+            <div class="nav-decoration">✦</div>
 
             <ul class="nav-links">
-                <li><a href="#">Home</a></li>
-                <li><a href="#">Explore</a></li>
-                <li><a href="#">Customize</a></li>
-                <li><a href="#">About</a></li>
+                <li>
+                    <a href="index.html">
+                        <span>⌂</span> Home
+                    </a>
+                </li>
+
+                <li>
+                    <a href="shop.html">
+                        <span>✦</span> Explore
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#reviews">
+                        <span>◇</span> About
+                    </a>
+                </li>
             </ul>
 
-            <button class="login-btn">Login</button>
+            <div class="user-area">
+                <span id="userName"></span>
+                <a href="wishlist.html">Wishlist ♡</a>
+                <a href="cart.html">Bag 🛍</a>
+                <a href="admin.html" id="adminLink" style="display:none; color: #b84f7c; font-weight:600;">Admin ⚙</a>
+                <a href="login.html" id="loginLink" style="display:none;">Login</a>
+                <button class="logout-btn" id="logoutBtn">Logout</button>
+            </div>
 
         </nav>
     </header>
 
 
-    <!-- Hero Section -->
-    <main>
+    <!-- HERO SECTION -->
+    <section class="hero">
 
-        <section class="hero">
+        <div class="hero-text">
 
-            <div class="hero-text">
+            <p class="small-heading">
+                WELCOME TO THE FASHION LAB
+            </p>
 
-                <p class="small-heading">WELCOME TO THE FASHION LAB</p>
+            <h1>
+                Your Style.<br>
+                Your Way.
+            </h1>
 
-                <h1>
-                    Your Style.
-                    <br>
-                    Your Way.
-                </h1>
+            <p class="hero-description">
+                Discover outfits made for your personality,
+                style and occasion.
+            </p>
 
-                <p class="hero-description">
-                    Discover outfits made for your personality,
-                    style and occasion.
+            <button class="explore-btn" onclick="window.location.href='shop.html'">
+                Explore Collection
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- EXPLORE CATEGORIES -->
+    <section class="explore-section" id="explore">
+
+        <p class="section-tag">EXPLORE YOUR STYLE</p>
+
+        <h2>Find Your Perfect Look</h2>
+
+        <p class="section-description">
+            Discover outfits made for every mood, occasion and personality.
+        </p>
+
+        <div class="category-grid">
+
+            <a href="shop.html?category=Dresses" class="category-card">
+                <div class="category-icon">♡</div>
+                <h3>Dresses</h3>
+                <p>Find your perfect dress.</p>
+                <span>Explore Collection →</span>
+            </a>
+
+            <a href="shop.html?category=Tops" class="category-card">
+                <div class="category-icon">✿</div>
+                <h3>Tops</h3>
+                <p>Pretty tops for every mood.</p>
+                <span>Explore Collection →</span>
+            </a>
+
+            <a href="shop.html?category=Shirts" class="category-card">
+                <div class="category-icon">◇</div>
+                <h3>Shirts</h3>
+                <p>Classic and chic styles.</p>
+                <span>Explore Collection →</span>
+            </a>
+
+            <a href="shop.html?category=Jeans" class="category-card">
+                <div class="category-icon">✦</div>
+                <h3>Jeans</h3>
+                <p>Your everyday denim edit.</p>
+                <span>Explore Collection →</span>
+            </a>
+
+            <a href="shop.html?category=Trousers" class="category-card">
+                <div class="category-icon">♡</div>
+                <h3>Trousers</h3>
+                <p>Comfort meets elegance.</p>
+                <span>Explore Collection →</span>
+            </a>
+
+            <a href="shop.html?category=T-Shirts" class="category-card">
+                <div class="category-icon">✿</div>
+                <h3>T-Shirts</h3>
+                <p>Casual everyday favourites.</p>
+                <span>Explore Collection →</span>
+            </a>
+
+            <a href="shop.html?category=Skirts" class="category-card">
+                <div class="category-icon">◇</div>
+                <h3>Skirts</h3>
+                <p>Find your feminine look.</p>
+                <span>Explore Collection →</span>
+            </a>
+
+            <a href="shop.html?category=Sweaters" class="category-card">
+                <div class="category-icon">✦</div>
+                <h3>Sweaters</h3>
+                <p>Cozy and cute essentials.</p>
+                <span>Explore Collection →</span>
+            </a>
+
+        </div>
+
+        <a href="shop.html" class="home-shop-btn">
+            View All Products →
+        </a>
+
+    </section>
+
+
+    <!-- REVIEWS SECTION -->
+    <section class="reviews-section" id="reviews">
+
+        <p class="section-tag">OUR COMMUNITY</p>
+
+        <h2>What They Say</h2>
+
+        <p class="section-description">
+            Loved by girls who love expressing their own style.
+        </p>
+
+        <div class="reviews-container">
+
+            <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p>
+                    "The outfit recommendations were literally perfect for my style!"
                 </p>
-
-                <button class="explore-btn">
-                    Explore Collection
-                </button>
-
+                <h3>Ananya</h3>
+                <span>Fashion Lover</span>
             </div>
 
-        </section>
+            <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p>
+                    "I loved how easily I could create an outfit that actually feels like me."
+                </p>
+                <h3>Riya</h3>
+                <span>Style Enthusiast</span>
+            </div>
 
-    </main>
+            <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p>
+                    "Such a cute and simple fashion experience. I found so many new outfit ideas!"
+                </p>
+                <h3>Mehak</h3>
+                <span>Fashion Girl</span>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <div class="footer-content">
+
+            <div class="footer-brand">
+                <img src="images/logo.png" alt="The Fashion Lab Logo" class="footer-logo-img">
+                <h2>The Fashion Lab</h2>
+                <p>Your Style. Your Way.</p>
+                <span>
+                    Discover your style and create looks that feel like you.
+                </span>
+            </div>
+
+            <div class="footer-links">
+                <h3>QUICK LINKS</h3>
+                <a href="index.html">Home</a>
+                <a href="shop.html">Explore</a>
+                <a href="wishlist.html">Favorites</a>
+                <a href="admin.html">Admin Dashboard</a>
+                <a href="/api" target="_blank">API Architecture ↗</a>
+            </div>
+
+            <div class="footer-links">
+                <h3>CONNECT</h3>
+                <a href="#reviews">About Us</a>
+                <a href="mailto:hello@thefashionlab.example">Contact Us</a>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 The Fashion Lab. All Rights Reserved.</p>
+        </div>
+
+    </footer>
+
+
+    <script src="api-client.js"></script>
+    <!-- USER LOGIN STATUS -->
+    <script>
+        let savedUser = null;
+
+        try {
+            savedUser = JSON.parse(
+                localStorage.getItem("fashionLabUser")
+            );
+        } catch {
+            savedUser = null;
+        }
+
+        const userName = document.getElementById("userName");
+        const logoutBtn = document.getElementById("logoutBtn");
+        const loginLink = document.getElementById("loginLink");
+        const adminLink = document.getElementById("adminLink");
+
+        if (savedUser) {
+            userName.textContent = "Hi, " + savedUser.name;
+            logoutBtn.style.display = "inline-block";
+            if (loginLink) loginLink.style.display = "none";
+            if (savedUser.role === 'admin' && adminLink) {
+                adminLink.style.display = "inline-block";
+            }
+        } else {
+            userName.textContent = "Welcome";
+            logoutBtn.style.display = "none";
+            if (loginLink) loginLink.style.display = "inline-block";
+        }
+
+        logoutBtn.addEventListener("click", function() {
+            localStorage.removeItem("fashionLabUser");
+            window.location.href = "login.html";
+        });
+    </script>
 
 </body>
-
-   
-</body>
-
 </html>

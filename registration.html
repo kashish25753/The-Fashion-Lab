@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Account | The Fashion Lab</title>
+    <link rel="icon" type="image/png" href="images/logo.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <section class="login-page">
+
+        <div class="login-box">
+
+            <a href="index.html" style="display:inline-block; margin-bottom: 18px; color: #963d63; text-decoration: none; font-size: 13px; font-weight: 600; transition: transform 0.2s;">← Back to Store</a>
+
+            <img src="images/logo.png" alt="The Fashion Lab Logo" class="auth-logo-img">
+
+            <h1>The Fashion Lab</h1>
+
+            <p class="login-tag">JOIN THE FASHION LAB</p>
+
+            <h2>Create Your Account</h2>
+
+            <form id="registerForm">
+
+                <label for="name">Full Name</label>
+                <input type="text" id="name" placeholder="Enter your name" required>
+
+                <label for="email">Email</label>
+                <input type="email" id="email" placeholder="Enter your email" required>
+
+                <label for="password">Password</label>
+                <input type="password" id="password" placeholder="Create a password" required>
+
+                <label for="confirm-password">Confirm Password</label>
+                <input type="password" id="confirm-password" placeholder="Confirm your password" required>
+
+                <button type="submit" id="registerBtn">Create Account</button>
+
+            </form>
+
+            <p class="register-text">
+                Already have an account?
+                <a href="login.html">Login</a>
+            </p>
+
+        </div>
+
+    </section>
+
+    <script src="api-client.js"></script>
+    <script>
+    const registrationForm = document.getElementById("registerForm");
+    const registerBtn = document.getElementById("registerBtn");
+
+    registrationForm.addEventListener("submit", async function(event) {
+        event.preventDefault();
+
+        const name = document.getElementById("name").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const password = document.getElementById("password").value;
+        const confirmPassword = document.getElementById("confirm-password").value;
+
+        if (password !== confirmPassword) {
+            alert("Passwords do not match.");
+            return;
+        }
+
+        registerBtn.disabled = true;
+        registerBtn.textContent = "Creating Account...";
+
+        try {
+            if (window.FashionAPI) {
+                const res = await FashionAPI.register({ name, email, password });
+                if (res.success) {
+                    alert(res.message || "Account created successfully in database! ♡");
+                    window.location.href = "login.html";
+                    return;
+                }
+            }
+        } catch (err) {
+            alert(err.message || "Registration failed. Please try again.");
+            registerBtn.disabled = false;
+            registerBtn.textContent = "Create Account";
+            return;
+        }
+
+        // Fallback
+        const user = { name, email, password };
+        localStorage.setItem("fashionLabUser", JSON.stringify(user));
+        alert("Account created successfully!");
+        window.location.href = "login.html";
+    });
+    </script>
+
+</body>
+
+</html>

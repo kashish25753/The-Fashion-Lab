@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details | The Fashion Lab</title>
+    <link rel="icon" type="image/png" href="images/logo.png">
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .details-page {
+            max-width: 1150px;
+            margin: 55px auto;
+            padding: 20px;
+        }
+
+        .back-shop {
+            display: inline-block;
+            margin-bottom: 25px;
+            color: #963d63;
+            text-decoration: none;
+        }
+
+        .details-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 55px;
+            align-items: start;
+        }
+
+        .details-image-box {
+            background: #f8e9ef;
+            border-radius: 12px;
+            overflow: hidden;
+            cursor: zoom-in;
+        }
+
+        .details-image {
+            width: 100%;
+            height: 600px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .details-info {
+            padding: 20px 0;
+        }
+
+        .details-category {
+            color: #963d63;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 12px;
+        }
+
+        .details-name {
+            font-size: 36px;
+            margin: 12px 0;
+        }
+
+        .details-price {
+            font-size: 24px;
+            font-weight: bold;
+            margin: 18px 0;
+        }
+
+        .details-description {
+            color: #765b66;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        .details-size-title {
+            margin-bottom: 12px;
+        }
+
+        .details-sizes {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .details-size {
+            width: 43px;
+            height: 40px;
+            background: white;
+            border: 1px solid #e5c4d2;
+            cursor: pointer;
+        }
+
+        .details-size.selected {
+            background: #963d63;
+            color: white;
+            border-color: #963d63;
+        }
+
+        .details-size-guide {
+            background: none;
+            border: none;
+            color: #963d63;
+            text-decoration: underline;
+            cursor: pointer;
+            margin-bottom: 22px;
+        }
+
+        .details-add-btn,
+        .details-wishlist-btn {
+            width: 100%;
+            padding: 14px;
+            margin-top: 12px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .details-add-btn {
+            background: #963d63;
+            color: white;
+            border: 1px solid #963d63;
+        }
+
+        .details-wishlist-btn {
+            background: white;
+            color: #963d63;
+            border: 1px solid #963d63;
+        }
+
+        .zoom-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 10000;
+            background: rgba(20, 10, 15, 0.95);
+            align-items: center;
+            justify-content: center;
+            padding: 25px;
+        }
+
+        .zoom-modal.open {
+            display: flex;
+        }
+
+        .zoom-image {
+            max-width: 90%;
+            max-height: 85vh;
+            object-fit: contain;
+            transition: transform 0.2s ease;
+        }
+
+        .zoom-close {
+            position: absolute;
+            top: 20px;
+            right: 28px;
+            color: white;
+            background: none;
+            border: none;
+            font-size: 38px;
+            cursor: pointer;
+        }
+
+        .zoom-controls {
+            position: absolute;
+            bottom: 25px;
+            display: flex;
+            gap: 12px;
+        }
+
+        .zoom-controls button {
+            width: 42px;
+            height: 42px;
+            border: none;
+            border-radius: 50%;
+            font-size: 22px;
+            cursor: pointer;
+            color: #963d63;
+        }
+
+        .details-message {
+            margin-top: 15px;
+            color: #963d63;
+            min-height: 20px;
+        }
+
+        @media(max-width: 750px) {
+            .details-layout {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .details-image {
+                height: 450px;
+            }
+
+            .details-name {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="shop-header">
+        <a href="index.html" class="shop-logo">
+            <img src="images/logo.png" alt="The Fashion Lab Logo" class="brand-logo-img">
+            <span>The Fashion Lab</span>
+        </a>
+
+        <nav class="shop-nav">
+            <a href="index.html">Home</a>
+            <a href="shop.html">Shop</a>
+            <a href="wishlist.html">Wishlist ♡</a>
+            <a href="login.html">Login</a>
+            <a href="cart.html">Bag (<span id="cartCount">0</span>)</a>
+        </nav>
+    </header>
+
+    <main class="details-page">
+
+        <a href="shop.html" class="back-shop">← Back to Collection</a>
+
+        <div id="productDetails">
+            Loading outfit...
+        </div>
+
+    </main>
+
+    <div class="zoom-modal" id="zoomModal">
+        <button class="zoom-close" id="zoomClose">&times;</button>
+
+        <img src="" alt="Zoomed outfit" class="zoom-image" id="zoomImage">
+
+        <div class="zoom-controls">
+            <button id="zoomOut" type="button">−</button>
+            <button id="zoomIn" type="button">+</button>
+        </div>
+    </div>
+
+    <footer class="shop-footer">
+        <img src="images/logo.png" alt="The Fashion Lab Logo" class="footer-logo-img">
+        <h2>The Fashion Lab</h2>
+        <p>Your Style. Your Way. ♡</p>
+        <p>© 2026 The Fashion Lab. All rights reserved.</p>
+    </footer>
+
+    <script src="products.js"></script>
+    <script src="api-client.js"></script>
+    <script src="product.js"></script>
+
+</body>
+</html>

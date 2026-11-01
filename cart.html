@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Shopping Bag | The Fashion Lab</title>
+    <link rel="icon" type="image/png" href="images/logo.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="cart-header">
+        <a href="index.html" class="cart-logo">
+            <img src="images/logo.png" alt="The Fashion Lab Logo" class="brand-logo-img">
+            <span>The Fashion Lab</span>
+        </a>
+
+        <nav class="cart-nav">
+            <a href="index.html">Home</a>
+            <a href="shop.html">Shop</a>
+            <a href="login.html">Login</a>
+        </nav>
+    </header>
+
+    <section class="cart-hero">
+        <p>YOUR STYLE, YOUR WAY</p>
+        <h1>My Shopping Bag</h1>
+        <span>Your favourite pieces, all in one place.</span>
+    </section>
+
+    <main class="cart-container">
+
+        <div class="cart-title">
+            <h2>Your Bag <span id="cartItemCount">(0 items)</span></h2>
+            <a href="shop.html">← Continue Shopping</a>
+        </div>
+
+        <div class="cart-layout">
+
+            <section class="cart-items-section">
+                <div id="cartItems" class="cart-items"></div>
+
+                <div id="emptyCart" class="empty-cart">
+                    <div class="empty-cart-icon">♡</div>
+                    <h2>Your bag is waiting for something lovely</h2>
+                    <p>You haven't added any outfits yet.</p>
+                    <a href="shop.html" class="cart-shop-btn">Explore Collection</a>
+                </div>
+            </section>
+
+            <aside class="cart-summary" id="cartSummary">
+                <h2>Order Summary</h2>
+
+                <div class="summary-line">
+                    <span>Subtotal</span>
+                    <span id="cartSubtotal">₹0</span>
+                </div>
+
+                <div class="summary-line">
+                    <span>Delivery</span>
+                    <span id="cartDelivery">₹0</span>
+                </div>
+
+                <p class="delivery-note">Free delivery on orders above ₹1,999.</p>
+
+                <div class="summary-total">
+                    <span>Total</span>
+                    <span id="cartTotal">₹0</span>
+                </div>
+
+                <button id="checkoutBtn" class="checkout-btn">
+                    Proceed to Checkout →
+                </button>
+
+                <p class="secure-note">♡ A little love in every order</p>
+            </aside>
+
+        </div>
+
+    </main>
+
+    <div id="cartMessage" class="cart-message" role="status"></div>
+
+    <footer class="cart-footer">
+        <img src="images/logo.png" alt="The Fashion Lab Logo" class="footer-logo-img">
+        <h2>The Fashion Lab</h2>
+        <p>Your Style. Your Way. ♡</p>
+        <p>© 2026 The Fashion Lab. All rights reserved.</p>
+    </footer>
+
+    <script src="api-client.js"></script>
+    <script src="cart.js"></script>
+</body>
+</html>

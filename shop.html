@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop Collection | The Fashion Lab</title>
+    <link rel="icon" type="image/png" href="images/logo.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="shop-header">
+        <a href="index.html" class="shop-logo">
+            <img src="images/logo.png" alt="The Fashion Lab Logo" class="brand-logo-img">
+            <span>The Fashion Lab</span>
+        </a>
+
+        <nav class="shop-nav">
+            <a href="index.html">Home</a>
+            <a href="shop.html">Shop</a>
+            <a href="wishlist.html">Wishlist ♡</a>
+            <a href="login.html">Login</a>
+            <a href="cart.html">Bag (<span id="cartCount">0</span>)</a>
+        </nav>
+    </header>
+
+    <section class="shop-hero">
+        <p>THE FASHION LAB COLLECTION</p>
+        <h1>Find Your Style</h1>
+        <span>Beautiful outfits for every mood and moment.</span>
+    </section>
+
+    <main class="shop-container">
+
+        <div class="shop-heading">
+            <div>
+                <h2>Our Collection</h2>
+                <p>Discover your next favourite outfit.</p>
+            </div>
+
+            <input
+                type="search"
+                id="shopSearch"
+                placeholder="Search outfits..."
+                aria-label="Search outfits"
+            >
+        </div>
+
+        <div class="shop-filters">
+            <button class="active" data-category="All">All Outfits</button>
+            <button data-category="Casual Wear">Casual</button>
+            <button data-category="Party Wear">Party Wear</button>
+            <button data-category="Dresses">Dresses</button>
+            <button data-category="Streetwear">Streetwear</button>
+        </div>
+
+        <p id="shopCount">Showing outfits</p>
+
+        <div class="shop-grid" id="shopGrid"></div>
+
+        <p class="shop-empty" id="shopEmpty" style="display:none;">
+            No outfits found. Try another search ♡
+        </p>
+
+    </main>
+
+    <div id="shopMessage" role="status"></div>
+
+    <footer class="shop-footer">
+        <img src="images/logo.png" alt="The Fashion Lab Logo" class="footer-logo-img">
+        <h2>The Fashion Lab</h2>
+        <p>Your Style. Your Way. ♡</p>
+        <p>© 2026 The Fashion Lab. All rights reserved.</p>
+    </footer>
+
+    <script src="products.js"></script>
+    <script src="api-client.js"></script>
+    <script src="shop.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,132 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | The Fashion Lab</title>
+    <link rel="icon" type="image/png" href="images/logo.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="shop-header">
+        <a href="index.html" class="shop-logo">
+            <img src="images/logo.png" alt="The Fashion Lab Logo" class="brand-logo-img">
+            <span>The Fashion Lab</span>
+        </a>
+
+        <nav class="shop-nav">
+            <a href="index.html">Home</a>
+            <a href="shop.html">Shop</a>
+            <a href="wishlist.html">Wishlist ♡</a>
+            <a href="cart.html">Bag</a>
+        </nav>
+    </header>
+
+    <main class="checkout-page">
+
+        <section class="checkout-heading">
+            <p>ALMOST YOURS</p>
+            <h1>Checkout <span>♡</span></h1>
+            <span>Just a few details before your new favourites arrive.</span>
+        </section>
+
+        <div class="checkout-layout">
+
+            <form id="checkoutForm" class="checkout-form">
+
+                <section class="checkout-section">
+                    <h2>01. Contact Information</h2>
+
+                    <label for="customerName">Full Name</label>
+                    <input type="text" id="customerName" placeholder="Your full name" required>
+
+                    <label for="customerEmail">Email Address</label>
+                    <input type="email" id="customerEmail" placeholder="you@example.com" required>
+
+                    <label for="customerPhone">Phone Number</label>
+                    <input type="tel" id="customerPhone" placeholder="10-digit mobile number" pattern="[0-9]{10}" required>
+                </section>
+
+                <section class="checkout-section">
+                    <h2>02. Delivery Address</h2>
+
+                    <label for="address">Full Address</label>
+                    <textarea id="address" placeholder="House number, street, area..." required></textarea>
+
+                    <label for="city">City</label>
+                    <input type="text" id="city" placeholder="Your city" required>
+
+                    <label for="pincode">PIN Code</label>
+                    <input type="text" id="pincode" placeholder="6-digit PIN code" pattern="[0-9]{6}" required>
+                </section>
+
+                <section class="checkout-section">
+                    <h2>03. Payment Method</h2>
+
+                    <label class="payment-option">
+                        <input type="radio" name="payment" value="Cash on Delivery" required>
+                        <span>Cash on Delivery (COD)</span>
+                    </label>
+
+                    <label class="payment-option">
+                        <input type="radio" name="payment" value="UPI">
+                        <span>UPI (Coming Soon)</span>
+                    </label>
+
+                    <label class="payment-option">
+                        <input type="radio" name="payment" value="Card">
+                        <span>Credit / Debit Card (Coming Soon)</span>
+                    </label>
+
+                    <p class="payment-note">
+                        Online payments are not connected yet. For now, choose Cash on Delivery.
+                    </p>
+                </section>
+
+                <button type="submit" class="place-order-btn">
+                    PLACE ORDER
+                </button>
+
+            </form>
+
+            <aside class="order-summary">
+                <h2>Your Order</h2>
+
+                <div id="checkoutItems" class="checkout-items"></div>
+
+                <div class="summary-line">
+                    <span>Subtotal</span>
+                    <span id="checkoutSubtotal">₹0</span>
+                </div>
+
+                <div class="summary-line">
+                    <span>Delivery</span>
+                    <span id="checkoutDelivery">₹0</span>
+                </div>
+
+                <div class="summary-total">
+                    <span>Total</span>
+                    <span id="checkoutTotal">₹0</span>
+                </div>
+
+            </aside>
+
+        </div>
+
+    </main>
+
+    <footer class="shop-footer">
+        <img src="images/logo.png" alt="The Fashion Lab Logo" class="footer-logo-img">
+        <h2>The Fashion Lab</h2>
+        <p>Your Style. Your Way. ♡</p>
+        <p>© 2026 The Fashion Lab. All rights reserved.</p>
+    </footer>
+
+    <script src="api-client.js"></script>
+    <script src="checkout.js"></script>
+
+</body>
+</html>

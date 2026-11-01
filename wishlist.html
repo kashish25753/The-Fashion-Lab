@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Wishlist | The Fashion Lab</title>
+    <link rel="icon" type="image/png" href="images/logo.png">
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <a href="index.html" class="logo">
+            <img src="images/logo.png" alt="The Fashion Lab Logo" class="brand-logo-img">
+            <span>The Fashion Lab</span>
+        </a>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="shop.html">Shop</a>
+            <a href="wishlist.html" class="active">Wishlist ♡</a>
+            <a href="cart.html">Bag 🛍</a>
+        </div>
+    </nav>
+
+    <main class="wishlist-page">
+
+        <section class="wishlist-heading">
+            <p class="wishlist-subtitle">YOUR LITTLE COLLECTION</p>
+            <h1>My Wishlist <span>♡</span></h1>
+            <p>All the pieces you've fallen in love with.</p>
+        </section>
+
+        <div class="wishlist-count" id="wishlistCount">
+            0 Saved Items
+        </div>
+
+        <section class="wishlist-grid" id="wishlistGrid"></section>
+
+        <div class="wishlist-empty" id="wishlistEmpty">
+            <div class="empty-heart">♡</div>
+            <h2>Your wishlist is waiting</h2>
+            <p>Save your favourite styles and find them here.</p>
+            <a href="shop.html" class="wishlist-shop-btn">Explore Collection</a>
+        </div>
+
+    </main>
+
+    <script src="api-client.js"></script>
+    <script src="wishlist.js"></script>
+
+</body>
+</html>

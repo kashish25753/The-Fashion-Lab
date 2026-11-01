@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | The Fashion Lab</title>
+    <link rel="icon" type="image/png" href="images/logo.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <section class="login-page">
+
+        <div class="login-box">
+
+            <a href="index.html" style="display:inline-block; margin-bottom: 18px; color: #963d63; text-decoration: none; font-size: 13px; font-weight: 600; transition: transform 0.2s;">← Back to Store</a>
+
+            <img src="images/logo.png" alt="The Fashion Lab Logo" class="auth-logo-img">
+
+            <h1>The Fashion Lab</h1>
+
+            <p class="login-tag">WELCOME BACK</p>
+
+            <h2>Login to Your Account</h2>
+
+            <form id="loginForm">
+
+                <label for="email">Email</label>
+                <input type="email" id="email" placeholder="Enter your email" required>
+
+                <label for="password">Password</label>
+                <input type="password" id="password" placeholder="Enter your password" required>
+
+                <button type="submit" id="loginBtn">Login</button>
+
+            </form>
+
+
+            <p class="register-text">
+                Don't have an account?
+                <a href="registration.html">Create Account</a>
+            </p>
+
+        </div>
+
+    </section>
+
+    <script src="api-client.js"></script>
+    <script>
+        const loginForm = document.getElementById("loginForm");
+        const loginBtn = document.getElementById("loginBtn");
+
+        loginForm.addEventListener("submit", async function (event) {
+            event.preventDefault();
+
+            const email = document.getElementById("email").value.trim();
+            const password = document.getElementById("password").value;
+
+            loginBtn.disabled = true;
+            loginBtn.textContent = "Logging in...";
+
+            try {
+                if (window.FashionAPI) {
+                    const res = await FashionAPI.login(email, password);
+                    if (res.success) {
+                        alert(res.message || "Login successful! ♡");
+                        if (res.user && res.user.role === 'admin') {
+                            window.location.href = "admin.html";
+                        } else {
+                            window.location.href = "index.html";
+                        }
+                        return;
+                    }
+                }
+            } catch (err) {
+                // Check fallback to localStorage
+                const savedUser = JSON.parse(localStorage.getItem("fashionLabUser") || "null");
+                if (savedUser && savedUser.email === email && savedUser.password === password) {
+                    alert("Login successful! ♡");
+                    window.location.href = "index.html";
+                    return;
+                }
+                alert(err.message || "Invalid email or password.");
+            } finally {
+                loginBtn.disabled = false;
+                loginBtn.textContent = "Login";
+            }
+        });
+    </script>
+
+</body>
+
+</html>
